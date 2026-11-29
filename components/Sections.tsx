@@ -2,6 +2,7 @@ import Link from "next/link";
 import { faqs, keyRules, site } from "@/lib/site";
 import { Icon } from "./Icon";
 import { PriceTicket } from "./PriceTicket";
+import { Hanabi, YataiRow } from "./Matsuri";
 import { LanternString } from "./Scenery";
 
 /**
@@ -32,8 +33,24 @@ export function Capsule({
       {/* kubah bening + isi */}
       <ellipse cx="60" cy="70" rx="48" ry="60" fill={tint} clipPath={`url(#capsule-top-${id})`} />
       <g clipPath={`url(#capsule-top-${id})`}>
-        <rect x="44" y="44" width="30" height="30" rx="5" fill="var(--color-pop)" stroke="var(--color-sumi)" strokeWidth="3" transform="rotate(-16 59 59)" />
-        <path d="M50 58h16M58 50v16" stroke="var(--color-sumi)" strokeWidth="3" strokeLinecap="round" transform="rotate(-16 59 59)" />
+        <rect
+          x="44"
+          y="44"
+          width="30"
+          height="30"
+          rx="5"
+          fill="var(--color-pop)"
+          stroke="var(--color-sumi)"
+          strokeWidth="3"
+          transform="rotate(-16 59 59)"
+        />
+        <path
+          d="M50 58h16M58 50v16"
+          stroke="var(--color-sumi)"
+          strokeWidth="3"
+          strokeLinecap="round"
+          transform="rotate(-16 59 59)"
+        />
       </g>
       {/* mangkuk bawah berwarna */}
       <ellipse cx="60" cy="70" rx="48" ry="60" fill={color} clipPath={`url(#capsule-bottom-${id})`} />
@@ -42,7 +59,14 @@ export function Capsule({
       <path d="M12 70h96" stroke="var(--color-sumi)" strokeWidth="3.5" />
       <path d="M13 76h94" stroke="#fff" strokeOpacity="0.45" strokeWidth="2" />
       {/* kilau */}
-      <path d="M30 40c4-12 13-21 24-25" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" opacity="0.85" />
+      <path
+        d="M30 40c4-12 13-21 24-25"
+        stroke="#fff"
+        strokeWidth="6"
+        strokeLinecap="round"
+        fill="none"
+        opacity="0.85"
+      />
     </svg>
   );
 }
@@ -54,10 +78,24 @@ const capsuleColors: Record<string, { color: string; tint: string }> = {
 
 export function Groups() {
   return (
-    <section id="grup" aria-labelledby="grup-title" className="relative overflow-hidden bg-sakura-soft">
-      {/* Untaian lampion matsuri: kapsul gacha biasanya ada di festival. */}
-      <LanternString className="lantern-row pointer-events-none block h-[clamp(96px,11vw,150px)] w-full" />
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 lg:pb-24">
+    <section id="grup" aria-labelledby="grup-title" className="matsuri-sky relative overflow-hidden">
+      {/* Suasana matsuri: kembang api, lampion, deretan kios yatai. Kapsul gacha memang khas festival. */}
+      <Hanabi
+        color="var(--color-pop)"
+        className="hanabi pointer-events-none absolute right-[6%] top-[14%] w-40 sm:w-56 lg:right-[10%] lg:w-64"
+      />
+      <Hanabi
+        color="#ff8fb3"
+        className="hanabi pointer-events-none absolute right-[25%] top-[24%] hidden w-32 md:block"
+        style={{ animationDelay: "-2s" }}
+      />
+      <Hanabi
+        color="var(--color-shu)"
+        className="hanabi pointer-events-none absolute -left-10 top-[34%] w-36 opacity-70 sm:w-44"
+        style={{ animationDelay: "-3.5s" }}
+      />
+      <LanternString className="lantern-row pointer-events-none relative block h-[clamp(96px,11vw,150px)] w-full" />
+      <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:pb-16">
         <h2 id="grup-title" className="font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] tracking-[-0.02em]">
           Pilih kapsul grupmu
         </h2>
@@ -67,10 +105,10 @@ export function Groups() {
 
         <ul className="mt-12 grid gap-6 md:grid-cols-2">
           {site.groups.map((g, i) => (
-            <li key={g.id}>
+            <li key={g.id} className="flex">
               <Link
                 href={`/gabung?grup=${g.id}`}
-                className="group relative flex items-center gap-5 overflow-hidden rounded-[28px] border-[3px] border-sumi bg-card p-5 transition-transform duration-300 ease-out hover:-translate-y-1 sm:gap-7 sm:p-7"
+                className="group relative flex w-full items-center gap-5 overflow-hidden rounded-[28px] border-[3px] border-sumi bg-card p-5 transition-transform duration-300 ease-out hover:-translate-y-1 sm:gap-7 sm:p-7"
               >
                 <Capsule
                   id={g.id}
@@ -94,6 +132,7 @@ export function Groups() {
           ))}
         </ul>
       </div>
+      <YataiRow className="relative block h-[clamp(150px,19vw,280px)] w-full" />
     </section>
   );
 }
@@ -103,14 +142,17 @@ export function Pricing() {
     <section id="harga" aria-labelledby="harga-title" className="bg-card">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:py-28">
         <div>
-          <h2 id="harga-title" className="font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] tracking-[-0.02em]">
+          <h2
+            id="harga-title"
+            className="font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] tracking-[-0.02em]"
+          >
             Harga label
             <br />
             <span className="text-shu">× kurs JTS.</span>
           </h2>
           <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-sumi-soft">
-            Bukan lelang, tidak ada tawar-menawar. Hunter menjual sesuai harga yang tertera di label toko, lalu
-            dikali kurs yang berlaku di JTS. Harga DONE tidak bisa di-complain kalau sudah sesuai label.
+            Bukan lelang, tidak ada tawar-menawar. Hunter menjual sesuai harga yang tertera di label toko, lalu dikali
+            kurs yang berlaku di JTS. Harga DONE tidak bisa di-complain kalau sudah sesuai label.
           </p>
           <p className="mt-5 max-w-[48ch] rounded-2xl bg-pop-soft px-4 py-3 text-sm leading-relaxed">
             Kurs resmi diumumkan admin di grup. Angka di tiket ini cuma contoh untuk latihan hitung.
@@ -127,7 +169,10 @@ export function KeyRules() {
     <section id="aturan" aria-labelledby="aturan-title" className="seigaiha bg-eki text-card">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 id="aturan-title" className="font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] tracking-[-0.02em]">
+          <h2
+            id="aturan-title"
+            className="font-display text-[clamp(2.25rem,6vw,4rem)] leading-[1.02] tracking-[-0.02em]"
+          >
             4 aturan yang
             <br />
             paling penting

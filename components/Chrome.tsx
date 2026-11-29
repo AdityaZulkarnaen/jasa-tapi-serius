@@ -1,16 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 import { Icon, type IconName } from "./Icon";
+import { MobileNav } from "./MobileNav";
 import { Skyline } from "./Scenery";
-
-const nav = [
-  { href: "/#cara", label: "Cara Belanja" },
-  { href: "/#grup", label: "Grup" },
-  { href: "/#harga", label: "Hitung Harga" },
-  { href: "/#aturan", label: "Aturan" },
-  { href: "/#faq", label: "FAQ" },
-];
 
 /** Papan keberangkatan LED: info event berjalan. */
 export function DepartureBoard() {
@@ -43,14 +36,14 @@ export function Header() {
           <Image src="/jts-logo.png" alt="" width={40} height={40} className="size-10" priority />
           <span className="leading-none">
             <span className="block font-display text-xl">JTS</span>
-            <span className="block text-[0.7rem] font-extrabold tracking-[0.08em] text-sumi-soft">
+            <span className="hidden whitespace-nowrap text-[0.7rem] min-[420px]:block font-extrabold tracking-[0.08em] text-sumi-soft">
               JASA TETAP SERIUS
             </span>
           </span>
         </Link>
         <nav aria-label="Utama" className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
-            {nav.map((n) => (
+            {navLinks.map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
@@ -62,12 +55,15 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <Link
-          href="/gabung"
-          className="ml-auto rounded-full bg-shu px-5 py-2.5 font-display text-sm text-card shadow-[0_8px_16px_-8px_rgb(184_31_26/0.7)] transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0.5 lg:ml-2"
-        >
-          JOIN NOW
-        </Link>
+        <div className="ml-auto flex items-center gap-2 lg:ml-2">
+          <Link
+            href="/gabung"
+            className="inline-flex whitespace-nowrap rounded-full bg-shu px-4 py-2.5 font-display sm:px-5 text-sm text-card shadow-[0_8px_16px_-8px_rgb(184_31_26/0.7)] transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0.5"
+          >
+            JOIN NOW
+          </Link>
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

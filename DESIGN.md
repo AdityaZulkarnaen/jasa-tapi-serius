@@ -36,6 +36,7 @@ Color owns whole sections (dusk sky → card → sakura → card → seigaiha in
 Flat faceted vector, hand-written SVG geometry (no rasters), in the style of layered campus-event hero art:
 - `HeroScene`: hinomaru sun behind faceted Mt Fuji, five-tier pagoda, torii, small Tokyo Tower, sakura trees, grass band. `xMidYMax slice` keeps Fuji centered on phones.
 - `Crane` (origami orizuru), `Petals` (falling sakura, CSS), `LanternString` (matsuri lanterns, swing), `Skyline` (Tokyo silhouette with Tokyo Tower + Skytree, top of footer).
+- Matsuri (`components/Matsuri.tsx`): `YataiRow` festival stalls (striped scalloped awnings, noren, goods, wooden counters, nobori flags) and `Hanabi` fireworks; used in the group section on the `.matsuri-sky` field.
 - `.seigaiha` wave pattern is the only background texture, used on indigo surfaces.
 
 ## Motion

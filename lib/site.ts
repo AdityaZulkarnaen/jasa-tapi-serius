@@ -56,6 +56,15 @@ export const site = {
   ],
 } as const;
 
+/** Menu navigasi utama (desktop & burger HP). */
+export const navLinks = [
+  { href: "/#cara", label: "Cara Belanja", kana: "カイモノ" },
+  { href: "/#grup", label: "Grup", kana: "グループ" },
+  { href: "/#harga", label: "Hitung Harga", kana: "ネダン" },
+  { href: "/#aturan", label: "Aturan", kana: "ルール" },
+  { href: "/#faq", label: "FAQ", kana: "シツモン" },
+] as const;
+
 export type GroupId = (typeof site.groups)[number]["id"];
 
 /** Alur belanja (by request). Urutan ini memang informasi, jadi angkanya ditampilkan. */
